@@ -14,21 +14,21 @@
 
 public class Receptionist : Employee
 {
-    protected Receptionist(string name, string surname, int birthYear, Gender gender)
+    public Receptionist(string name, string surname, int birthYear, Gender gender)
     : base(name, surname, birthYear, gender) { }
     public override string PositionName => "Recepcionar";
 }
 
 public class Maid : Employee
 {
-    protected Maid(string name, string surname, int birthYear, Gender gender)
+    public Maid(string name, string surname, int birthYear, Gender gender)
     : base(name, surname, birthYear, gender){}
     public override string PositionName => Gender == Gender.Female ? "Sobarica" : "Sobar"; 
 }
 
 public class Cook : Employee
 {
-    protected Cook(string name, string surname, int birthYear, Gender gender)
+    public Cook(string name, string surname, int birthYear, Gender gender)
     : base(name, surname, birthYear, gender){}
     public override string PositionName => "Kuhar";
 }
