@@ -1,7 +1,7 @@
-﻿using System.Xml;
-
-public abstract class Person : Entity
+﻿public abstract class Person : Entity
 {
+
+    public const int MinBirthYear = 1900;
 
     public string Name { get; }
     public string Surname { get; }
@@ -11,12 +11,12 @@ public abstract class Person : Entity
     protected Person(string name, string surname, int birthYear)
     {
 
-        if(string.IsNullOrEmpty(name))
-            throw new ArgumentNullException("Ime je obavezno");
-        if (string.IsNullOrEmpty(surname))
-            throw new ArgumentNullException("Prezime je obavezno");
-        if (birthYear < 1900 || birthYear > DateTime.Now.Year)
-            throw new ArgumentOutOfRangeException("Neispravno unesena godina");
+        if (!IsValidName(name))
+            throw new ArgumentException("Neispravno ime.");
+        if (!IsValidName(surname))
+            throw new ArgumentException("Neispravno prezime.");
+        if (birthYear < MinBirthYear || birthYear > DateTime.Now.Year)
+            throw new ArgumentException("Neispravna godina rođenja.");
 
 
         Name = name.Trim();
@@ -24,6 +24,18 @@ public abstract class Person : Entity
         YearOfBirth = birthYear;
     }
 
+    public static bool IsValidName(string text)
+    {
+        if (string.IsNullOrWhiteSpace(text))
+            return false;
+
+        foreach (char character in text)
+        {
+            if (!char.IsLetter(character) && character != ' ' && character != '-')
+                return false;
+        }
+        return true;
+    }
 
 
 }
