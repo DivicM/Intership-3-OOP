@@ -18,12 +18,12 @@
         _ => Status.ToString()
     };
 
-    public Reservation (Guest guest, Room room, DateTime dateOfArrival, DateTime dateOfLeaving)
+    public Reservation(Guest guest, Room room, DateTime dateOfArrival, DateTime dateOfLeaving)
     {
-
-        if(guest == null) throw new ArgumentException("Gost je obavezan");
-
-        if (room == null) throw new ArgumentException("Soba je obavezna");
+        if (guest == null)
+            throw new ArgumentException("Gost je obavezan.");
+        if (room == null)
+            throw new ArgumentException("Soba je obavezna.");
 
         Guest = guest;
         Room = room;
@@ -31,11 +31,10 @@
         ChangeDate(dateOfArrival, dateOfLeaving);
     }
 
-
     public void ChangeDate(DateTime arrival, DateTime leaving)
     {
         if (Status != StateOfReservation.Confirmed)
-            throw new ArgumentException("Mogu se mijenjati samo potvrđene rezervacije.");
+            throw new InvalidOperationException("Mogu se mijenjati samo potvrđene rezervacije.");
         if (leaving.Date <= arrival.Date)
             throw new ArgumentException("Datum odlaska mora biti nakon datuma dolaska.");
 
@@ -44,6 +43,7 @@
         FinalPrice = NightsOfStay * Room.PricePerNight;
         MakeChange();
     }
+
     public bool Cancel()
     {
         if (Status != StateOfReservation.Confirmed)
@@ -53,6 +53,7 @@
         MakeChange();
         return true;
     }
+
     public bool Complete()
     {
         if (Status != StateOfReservation.Confirmed)
@@ -62,14 +63,15 @@
         MakeChange();
         return true;
     }
-    public bool IsMoreThan48hBeforeArrival() => DateOfArrival - DateTime.Now > TimeSpan.FromHours(MinHoursBeforeArrival);
+
+    public bool IsMoreThan48hBeforeArrival() =>
+        DateOfArrival - DateTime.Now > TimeSpan.FromHours(MinHoursBeforeArrival);
 
     public bool Overlaps(DateTime checkIn, DateTime checkOut)
     {
         if (Status == StateOfReservation.Cancelled)
-            return false;                       
+            return false;
 
         return checkIn < DateOfLeaving && checkOut > DateOfArrival;
     }
-
 }
