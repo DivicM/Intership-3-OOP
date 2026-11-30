@@ -13,12 +13,6 @@
         :base (name, surname, birthYear)
     {
 
-<<<<<<< Updated upstream
-        if (string.IsNullOrWhiteSpace(email) || !email.Contains('@'))
-            throw new ArgumentException("Neispravan mail!");
-        if (password.Length < 6 || password == null)
-            throw new ArgumentException("Lozinka mora imati barem 6 znakova");
-=======
         if (!IsValidEmail(email))
             throw new ArgumentException("Neispravan email.");
         if (password == null || password.Length < MinPasswordLength)
@@ -26,19 +20,12 @@
 
         Email = NormalizeEmail(email);
         this.password = password;
->>>>>>> Stashed changes
 
         Email = email.Trim().ToLower();
         this.password = password;
 
     }
-<<<<<<< Updated upstream
-
-    public IReadOnlyList<Room> Favourites => favourites;
-
-=======
     
->>>>>>> Stashed changes
     public bool CheckPassword(string input) => input == password;
     public bool AddFavourite(Room room)
     {
@@ -61,8 +48,6 @@
         return true;
     }
 
-<<<<<<< Updated upstream
-=======
     public static bool IsValidEmail(string email)
     {
         if (string.IsNullOrWhiteSpace(email))
@@ -75,5 +60,4 @@
             && !email.EndsWith('.');
     }
     public static string NormalizeEmail(string email) => email.Trim().ToLower();
->>>>>>> Stashed changes
 }

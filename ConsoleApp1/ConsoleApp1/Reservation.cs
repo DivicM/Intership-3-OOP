@@ -10,8 +10,6 @@
     public decimal FinalPrice { get; private set; }
     public StateOfReservation Status { get; private set; }
 
-<<<<<<< Updated upstream
-=======
     public string StatusName => Status switch
     {
         StateOfReservation.Confirmed => "Potvrđena",
@@ -34,24 +32,35 @@
     }
 
 
->>>>>>> Stashed changes
     public void ChangeDate(DateTime arrival, DateTime leaving)
     {
-        DateOfArrival = arrival;
-        DateOfLeaving = leaving;
+        if (Status != StateOfReservation.Confirmed)
+            throw new ArgumentException("Mogu se mijenjati samo potvrđene rezervacije.");
+        if (leaving.Date <= arrival.Date)
+            throw new ArgumentException("Datum odlaska mora biti nakon datuma dolaska.");
 
+        DateOfArrival = arrival.Date;
+        DateOfLeaving = leaving.Date;
         FinalPrice = NightsOfStay * Room.PricePerNight;
         MakeChange();
     }
-    public void Cancel()
+    public bool Cancel()
     {
+        if (Status != StateOfReservation.Confirmed)
+            return false;
+
         Status = StateOfReservation.Cancelled;
         MakeChange();
+        return true;
     }
-    public void Complete()
+    public bool Complete()
     {
-        Status=StateOfReservation.Completed;
+        if (Status != StateOfReservation.Confirmed)
+            return false;
+
+        Status = StateOfReservation.Completed;
         MakeChange();
+        return true;
     }
     public bool IsMoreThan48hBeforeArrival() => DateOfArrival - DateTime.Now > TimeSpan.FromHours(MinHoursBeforeArrival);
 

@@ -5,8 +5,6 @@
     public RoomCategory Category { get; }
     public int Capacity { get; }
     public decimal PricePerNight { get; }   
-<<<<<<< Updated upstream
-=======
 
 
     public Room(int number , int floor, RoomCategory category, int capacity, decimal pricepn)
@@ -32,5 +30,4 @@
 
 
 
->>>>>>> Stashed changes
 }
